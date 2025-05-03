@@ -7,3 +7,5 @@ Welcome to the big-data-summary wiki!
 [[Quick Jupyter Notebook Setup]]
 
 [[Quick Hadoop Map Reduce]]
+
+[[Hive and Pyhive]]
