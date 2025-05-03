@@ -2,6 +2,6 @@ Welcome to the big-data-summary wiki!
 
 [[Quick Hadoop Installation]]
 
-[[Quick Hadoop Map Reduce]]
+[[Quick Jupyter Notebook Setup]]
 
-[[Jupyter Notebook Setup]]
+[[Quick Hadoop Map Reduce]]
