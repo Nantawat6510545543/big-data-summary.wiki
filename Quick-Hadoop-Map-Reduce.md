@@ -4,7 +4,7 @@
 
 ### reducer.py
 ```bash
-nano ~/reducer.py
+nano reducer.py
 ```
 
 Paste:
@@ -41,7 +41,7 @@ if current_word:
 
 ### mapper.py
 ```bash
-nano ~/mapper.py
+nano mapper.py
 ```
 
 Paste:
