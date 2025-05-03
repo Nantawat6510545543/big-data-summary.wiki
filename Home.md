@@ -1,4 +1,4 @@
-Welcome to the big-data-summary wiki!
+Installation Only
 
 [[Basic command]]
 
