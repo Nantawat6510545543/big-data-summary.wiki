@@ -11,3 +11,5 @@ Welcome to the big-data-summary wiki!
 [[Hive and Pyhive]]
 
 [[Spark, PySpark, and GraphFrame]]
+
+[[Kafka]]
