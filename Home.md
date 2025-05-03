@@ -1,5 +1,7 @@
 Welcome to the big-data-summary wiki!
 
+[[Basic command]]
+
 [[Quick Hadoop Installation]]
 
 [[Quick Jupyter Notebook Setup]]
