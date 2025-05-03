@@ -74,11 +74,21 @@ cp mysql-connector-java-5.1.48/mysql-connector-java-5.1.48.jar $HIVE_HOME/lib/
 ```
 
 Add connector to classpath:
+
+Edit `.bashrc`:
 ```bash
-echo 'export CLASSPATH=$CLASSPATH:/home/hadoop/hive/lib' >> ~/.bashrc
-source ~/.bashrc
+nano ~/.bashrc
 ```
 
+Add:
+```bash
+export CLASSPATH=$CLASSPATH:/home/hadoop/hive/lib
+```
+
+Apply changes:
+```bash
+source ~/.bashrc
+```
 ---
 
 ## 🛠️ Configure `hive-site.xml`
@@ -198,10 +208,3 @@ Then run:
 ```bash
 python3 testhive.py
 ```
-
-✅ This connects to Hive via JDBC using Python and PyHive.
-
----
-
-Would you like me to merge this with the Hive setup and give you one final `.md` file?
-
