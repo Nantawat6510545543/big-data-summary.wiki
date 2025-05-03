@@ -4,7 +4,7 @@
 
 ### reducer.py
 ```bash
-nano reducer.py
+nano ~/reducer.py
 ```
 
 Paste:
@@ -41,7 +41,7 @@ if current_word:
 
 ### mapper.py
 ```bash
-nano mapper.py
+nano ~/mapper.py
 ```
 
 Paste:
@@ -57,21 +57,21 @@ for line in sys.stdin:
         print('%s\t1' % word)
 ```
 
-Make both files executable:
+Make both scripts executable:
 ```bash
 chmod +x mapper.py reducer.py
 ```
 
 ---
 
-## 📘 Test Data File
+## 📘 Test Data
 
-Download:
+Download sample text:
 ```bash
 wget https://www.gutenberg.org/files/27045/27045.txt
 ```
 
-Upload to HDFS:
+Put file into HDFS:
 ```bash
 hadoop dfs -put 27045.txt /
 hadoop dfs -ls /
@@ -79,7 +79,7 @@ hadoop dfs -ls /
 
 ---
 
-## ⚙️ Test Locally
+## 🧪 Local Test
 ```bash
 echo "foo foo quux labs foo bar quux" | ./mapper.py
 cat 27045.txt | ./mapper.py
@@ -87,14 +87,14 @@ cat 27045.txt | ./mapper.py
 
 ---
 
-## 🧪 Hadoop Streaming Test
+## 🧩 Hadoop Streaming Job
 
-### Edit `mapred-site.xml` if needed:
+### Edit `mapred-site.xml` if needed
 ```bash
 nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
 ```
 
-Add the following if not present:
+Add if missing:
 ```xml
 <property>
  <name>yarn.app.mapreduce.am.env</name>
@@ -110,7 +110,7 @@ Add the following if not present:
 </property>
 ```
 
-Then run:
+### Run the job
 ```bash
 hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.2.1.jar \
   -file ./mapper.py -mapper ./mapper.py \
@@ -118,16 +118,14 @@ hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.2.1.jar \
   -input /27045.txt -output /gutenberg
 ```
 
-To rerun:
+To rerun, clear previous output:
 ```bash
 hadoop dfs -rm -r -f /gutenberg
 ```
 
 ---
 
-## 🔍 Monitor Job
-
-Open in browser:
-```
-http://<your-vm-ip>:8088/
+## 🔍 View Output
+```bash
+hadoop dfs -cat /gutenberg/part-00000
 ```
