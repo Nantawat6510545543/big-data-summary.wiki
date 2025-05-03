@@ -1,29 +1,6 @@
 # Hadoop MapReduce with Python (Streaming)
 
-✅ **Prerequisite:** Hadoop 3.2.1 installed at `/home/hadoop/hadoop`
-
-Start Hadoop:
-```bash
-start-all.sh
-jps  # Confirm 5 daemons running
-```
-
-## 🔧 Disable IPv6 (if needed)
-Guide: https://itsfoss.com/disable-ipv6-ubuntu-linux/
-
----
-
-## 🐍 Install Python 3
-
-Recommended: Python 3.8.5
-
-Guides:
-- https://phoenixnap.com/kb/how-to-install-python-3-ubuntu
-- https://linuxize.com/post/how-to-install-python-3-8-on-ubuntu-18-04/
-
----
-
-## 📝 Create `mapper.py` and `reducer.py`
+## Create `mapper.py` and `reducer.py`
 
 ### reducer.py
 ```bash
