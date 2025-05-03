@@ -106,7 +106,6 @@ Paste:
 
 ### mapred-site.xml
 ```bash
-cp $HADOOP_HOME/etc/hadoop/mapred-site.xml.template $HADOOP_HOME/etc/hadoop/mapred-site.xml
 nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
 ```
 
