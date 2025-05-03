@@ -129,3 +129,18 @@ hadoop dfs -rm -r -f /gutenberg
 ```bash
 hadoop dfs -cat /gutenberg/part-00000
 ```
+
+## 🔍 Notebook command
+```bash
+!source ~/.bashrc
+!~/hadoop/bin/hadoop
+!~/hadoop/bin/hadoop dfs -ls /
+!~/hadoop/bin/hadoop dfs -rm -r -f /gutenberg
+```
+
+```
+!~/hadoop/bin/hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-3.2.1.jar \
+  -file ./mapper.py -mapper ./mapper.py \
+  -file ./reducer.py -reducer ./reducer.py \
+  -input /27045.txt -output /gutenberg
+```
