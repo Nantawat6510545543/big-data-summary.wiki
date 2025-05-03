@@ -141,6 +141,7 @@ sudo mysql
 Inside MySQL prompt:
 ```sql
 ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+exit
 ```
 
 ---
