@@ -1,6 +1,6 @@
 # Hadoop MapReduce with Python (Streaming)
 
-## Create `mapper.py` and `reducer.py`
+## 📝 Create `mapper.py` and `reducer.py`
 
 ### reducer.py
 ```bash
@@ -89,7 +89,12 @@ cat 27045.txt | ./mapper.py
 
 ## 🧪 Hadoop Streaming Test
 
-### Check or Add These to `mapred-site.xml`
+### Edit `mapred-site.xml` if needed:
+```bash
+nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
+```
+
+Add the following if not present:
 ```xml
 <property>
  <name>yarn.app.mapreduce.am.env</name>
@@ -126,5 +131,3 @@ Open in browser:
 ```
 http://<your-vm-ip>:8088/
 ```
-
----
