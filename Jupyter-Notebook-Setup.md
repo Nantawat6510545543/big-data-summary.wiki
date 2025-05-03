@@ -38,6 +38,12 @@ Launch:
 nano /home/hadoop/.jupyter/jupyter_server_config.py
 ```
 
+## 3. Optional: pipx
+```bash
+~/.local/bin/jupyter-lab server --generate-config
+nano /home/hadoop/.jupyter/jupyter_lab_config.py
+```
+
 Add:
 ```python
 c.NotebookApp.token = ''
