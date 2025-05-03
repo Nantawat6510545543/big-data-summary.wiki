@@ -35,8 +35,8 @@ Launch:
 ### Option B: Use Python Virtual Environment
 ```bash
 sudo apt install python3-venv
-python3 -m venv ~/jupyter-env
-source ~/jupyter-env/bin/activate
+python3 -m venv ~/venv
+source ~/venv/bin/activate
 pip install jupyterlab
 ```
 
