@@ -1,18 +1,41 @@
-# Apache Spark Setup and Basics
+# Apache Spark Installation
 
-## 📦 Install Spark
+## 📦 Step-by-Step Installation
 
-Download and extract Spark:
-
+1. Download Spark:
 ```bash
 wget https://archive.apache.org/dist/spark/spark-3.1.1/spark-3.1.1-bin-hadoop3.2.tgz
+```
+
+2. Extract the archive:
+```bash
 tar xvf spark-3.1.1-bin-hadoop3.2.tgz
+```
+
+3. Rename the folder:
+```bash
 mv spark-3.1.1-bin-hadoop3.2 spark
 ```
 
-Start Spark Shell:
+4. Add environment variables (optional):
 ```bash
-cd spark
+nano ~/.bashrc
+```
+
+Add the following lines:
+```bash
+export SPARK_HOME=/home/hadoop/spark
+export PATH=$PATH:$SPARK_HOME/bin
+```
+
+Apply changes:
+```bash
+source ~/.bashrc
+```
+
+5. Start Spark shell:
+```bash
+cd ~/spark
 ./bin/spark-shell
 ```
 
@@ -21,116 +44,110 @@ Use 4 cores:
 ./bin/spark-shell --master local[4]
 ```
 
----
+# Spark MySQL JDBC Installation
 
-## ⚙️ Spark RDD Basics
-
-### Create an RDD
-```scala
-val data = 1 to 10000
-val distData = sc.parallelize(data)
-```
-
-### RDD Transformations
-```scala
-distData.map(x => x * 2)
-distData.filter(_ < 10)
-```
-
-### Actions
-```scala
-distData.count()
-distData.reduce(_ + _)
-```
-
-### Cache and Reuse
-```scala
-val f = sc.textFile("README.md")
-val w = f.flatMap(_.split(" ")).map(word => (word, 1)).cache()
-w.reduceByKey(_ + _).collect()
-```
-
----
-
-## 📤 Shared Variables
-
-### Broadcast Variable
-```scala
-val broadcastVar = sc.broadcast(Array(1, 2, 3))
-```
-
-### Accumulator
-```scala
-val accum = sc.longAccumulator("My Accumulator")
-sc.parallelize(Array(1, 2, 3)).foreach(x => accum.add(x))
-accum.value
-```
-
----
-
-## 🗃️ Load Data from HDFS
-```bash
-hadoop fs -mkdir /spark_data
-hadoop fs -put yourfile.csv /spark_data
-```
-
-In Spark Shell:
-```scala
-val data = spark.read.textFile("hdfs://localhost:9000/spark_data/yourfile.csv")
-data.show()
-```
-
----
-
-## 📊 Write Output to HDFS
-```scala
-data.write.json("hdfs://localhost:9000/spark_data/output/json")
-data.write.parquet("hdfs://localhost:9000/spark_data/output/parquet")
-```
-
----
-
-## 🐍 PySpark Example
-
-Create a file `SimpleApp.py`:
-```python
-from pyspark import SparkContext
-
-sc = SparkContext("local", "Simple App")
-logData = sc.textFile("hdfs://localhost:9000/RELEASE").cache()
-print("Lines with a:", logData.filter(lambda s: 'a' in s).count())
-print("Lines with b:", logData.filter(lambda s: 'b' in s).count())
-```
-
-Run it:
-```bash
-./bin/spark-submit --master local[4] SimpleApp.py
-```
-
----
-
-## ✅ Example Data (Optional)
+## 📥 Download MySQL JDBC Driver
 
 ```bash
-wget https://raw.githubusercontent.com/mapr-demos/getting-started-spark-on-mapr/master/data/auctiondata.csv
-hadoop fs -put auctiondata.csv /spark_data
+wget https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.31/mysql-connector-j-8.0.31.jar -O mysql.jar
 ```
 
-In Spark:
-```scala
-val df = spark.read.format("csv").option("inferSchema", true).load("hdfs://localhost:9000/spark_data/auctiondata.csv")
-df.toDF("auctionid", "bid", "bidtime", "bidder", "bidderrate", "openbid", "price", "item", "daystolive")
+## 📦 Move JDBC Jar to Spark's Jars Directory
+
+```bash
+mv mysql.jar /home/hadoop/spark/jars/
+```
+
+## 🛠️ (Optional) Add to CLASSPATH
+
+Edit your `.bashrc`:
+```bash
+nano ~/.bashrc
+```
+
+Add:
+```bash
+export CLASSPATH=$CLASSPATH:/home/hadoop/spark/jars
+```
+
+Apply changes:
+```bash
+source ~/.bashrc
+```
+
+## 🚀 Launch PySpark with MySQL Connector
+
+```bash
+cd /home/hadoop/spark
+./bin/pyspark --jars jars/mysql.jar
+```
+
+# GraphFrames Installation for PySpark (Spark 3.1.1)
+
+## 1. 📥 Download GraphFrames Jar
+
+```bash
+wget https://repos.spark-packages.org/graphframes/graphframes/0.8.2-spark3.1-s_2.12/graphframes-0.8.2-spark3.1-s_2.12.jar
+```
+
+## 2. 📦 Move Jar to Spark
+
+```bash
+mv graphframes-0.8.2-spark3.1-s_2.12.jar /home/hadoop/spark/jars
+```
+
+## 3. 📚 Download Additional Ivy Dependencies
+
+```bash
+wget https://github.com/cchantra/bigdata.github.io/raw/refs/heads/master/spark/jars.tar.gz
+tar xvf jars.tar.gz
+mkdir -p ~/.ivy2/jars
+mv jars ~/.ivy2/jars
+```
+
+## 4. ⚙️ Configure Environment
+
+If `spark-env.sh` does not exist, create it:
+```bash
+cp /home/hadoop/spark/conf/spark-env.sh.template /home/hadoop/spark/conf/spark-env.sh
+```
+
+Edit it:
+```bash
+nano /home/hadoop/spark/conf/spark-env.sh
+```
+
+Add the following lines:
+```bash
+export PYTHONPATH=$PYTHONPATH:/home/hadoop/.ivy2/jars:/home/hadoop/spark/jars:.
+export PATH=$PATH:/home/hadoop/.local/bin
+export SPARK_HOME=/home/hadoop/spark
+export PYTHONPATH=$SPARK_HOME/python:$SPARK_HOME/python/lib/py4j-0.10.8.1-src.zip:$PYTHONPATH
+```
+
+## 5. 🚀 Launch PySpark with GraphFrames
+
+```bash
+pyspark --jars /home/hadoop/spark/jars/graphframes-0.8.2-spark3.1-s_2.12.jar
+```
+
+Or using the package (if repo works):
+```bash
+pyspark --packages graphframes:graphframes:0.8.2-spark3.1-s_2.12
 ```
 
 ---
 
-## 🔁 Stop Spark Shell
+## Optional: Use in Jupyter Notebook
 
-Use:
-```scala
-:quit
-```
-or
+To launch:
 ```bash
-Ctrl + C
+PYSPARK_DRIVER_PYTHON=jupyter PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser" \
+pyspark --py-files graphframes-0.8.2-spark3.1-s_2.12.jar \
+--jars graphframes-0.8.2-spark3.1-s_2.12.jar
+```
+
+Download notebook:
+```bash
+wget https://raw.githubusercontent.com/cchantra/bigdata.github.io/refs/heads/master/spark/graphframe.ipynb
 ```
