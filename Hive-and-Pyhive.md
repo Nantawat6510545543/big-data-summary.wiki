@@ -130,16 +130,52 @@ Paste minimal config:
 
 ---
 
-## 🧱 Initialize Metastore Schema
+## 🧱 Initialize or Fix Hive Metastore Schema (MySQL)
+
+### 1. Set or Reset MySQL Root Password
+
+```bash
+sudo mysql
+```
+
+Inside MySQL prompt:
+```sql
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+FLUSH PRIVILEGES;
+EXIT;
+```
+
+---
+
+### 2. Drop Existing Metastore Database (Optional Cleanup)
+
+```bash
+mysql -u root -p
+```
+
+Inside MySQL:
+```sql
+DROP DATABASE IF EXISTS metastore;
+EXIT;
+```
+
+---
+
+### 3. Initialize Hive Schema
 
 ```bash
 $HIVE_HOME/bin/schematool -initSchema -dbType mysql
 ```
 
+If successful, you’ll see output ending with:
+```
+Initialization script completed
+schemaTool completed
+```
+
 ---
 
-## 🔌 Start Hive Services
-
+After this, you can start Hive services:
 ```bash
 hive --service metastore &
 hiveserver2 &
