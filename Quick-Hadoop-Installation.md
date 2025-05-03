@@ -14,11 +14,21 @@ sudo passwd hadoop
 ```
 
 ## 3. SSH Key Setup (as hadoop user)
+Login as the `hadoop` user (replace with your actual IP if different):
+```bash
+ssh hadoop@10.3.132.222
+```
+
+Generate and configure key-based SSH:
 ```bash
 ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
 cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 chmod 0600 ~/.ssh/authorized_keys
-ssh hadoop@localhost
+```
+
+Test the connection to your VM (replace with your actual IP if different):
+```bash
+ssh hadoop@10.3.132.222
 exit
 ```
 
