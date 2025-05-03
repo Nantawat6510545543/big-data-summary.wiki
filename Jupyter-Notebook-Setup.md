@@ -18,7 +18,7 @@ If you see a `externally-managed-environment` error, use one of the alternatives
 
 ---
 
-### Option A: Use pipx (Safe, Recommended for Isolated App Installs)
+### Option: Use pipx (Safe, Recommended for Isolated App Installs)
 ```bash
 sudo apt install pipx
 pipx ensurepath
@@ -28,21 +28,6 @@ pipx install jupyterlab
 Launch:
 ```bash
 ~/.local/bin/jupyter-lab
-```
-
----
-
-### Option B: Use Python Virtual Environment
-```bash
-sudo apt install python3-venv
-python3 -m venv ~/jupyter-env
-source ~/jupyter-env/bin/activate
-pip install jupyterlab
-```
-
-Launch:
-```bash
-~/jupyter-env/bin/jupyter-lab
 ```
 
 ---
