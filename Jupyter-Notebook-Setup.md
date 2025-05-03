@@ -8,9 +8,44 @@ sudo apt install python3-pip
 ```
 
 ## 2. Install JupyterLab
+
+### Preferred: Using pip3 (may be blocked on recent Ubuntu)
 ```bash
 pip3 install jupyterlab
 ```
+
+If you see a `externally-managed-environment` error, use one of the alternatives below.
+
+---
+
+### Option A: Use pipx (Safe, Recommended for Isolated App Installs)
+```bash
+sudo apt install pipx
+pipx ensurepath
+pipx install jupyterlab
+```
+
+Launch:
+```bash
+~/.local/bin/jupyter-lab
+```
+
+---
+
+### Option B: Use Python Virtual Environment
+```bash
+sudo apt install python3-venv
+python3 -m venv ~/jupyter-env
+source ~/jupyter-env/bin/activate
+pip install jupyterlab
+```
+
+Launch:
+```bash
+~/jupyter-env/bin/jupyter-lab
+```
+
+---
 
 ## 3. Optional: Generate and Edit Config
 ```bash
@@ -18,7 +53,7 @@ pip3 install jupyterlab
 nano /home/hadoop/.jupyter/jupyter_server_config.py
 ```
 
-Add the following to make it passwordless and remotely accessible:
+Add:
 ```python
 c.NotebookApp.token = ''
 c.NotebookApp.password = u''
@@ -29,13 +64,10 @@ c.NotebookApp.allow_origin = '*'
 c.NotebookApp.allow_remote_access = True
 ```
 
-📘 Reference: [Jupyter directories](https://docs.jupyter.org/en/latest/use/jupyter-directories.html)
-
 ---
 
 ## 4. Create a JupyterLab Systemd Service
 
-Edit service file:
 ```bash
 sudo nano /etc/systemd/system/Jupyter.service
 ```
@@ -58,8 +90,7 @@ WantedBy=multi-user.target
 
 ---
 
-## 5. Enable & Start the Service, Allow Port
-
+## 5. Enable & Start the Service
 ```bash
 sudo systemctl enable Jupyter.service
 sudo systemctl daemon-reload
@@ -72,16 +103,12 @@ sudo ufw allow 8887/tcp
 
 ## 6. Access JupyterLab
 
-- Direct: `http://10.3.133.xx:8887` (replace with your VM IP)
-
-### Or use SSH tunnel:
+- Direct: `http://10.3.133.xx:8887`
+- Or with SSH tunnel:
 ```bash
 ssh -L 8887:10.3.133.xx:8887 hadoop@10.3.133.xx
 ```
-
 Then visit:
 ```
 http://localhost:8887
 ```
-
-🧠 Tip: Replace `10.3.133.xx` with your actual VM IP.
