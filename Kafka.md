@@ -30,11 +30,7 @@ If ZooKeeper fails to start or is already running on port `2181`, update Kafka c
 nano config/server.properties
 ```
 
-On line 123 change:
-```
-zookeeper.connect=localhost:2181
-```
-To:
+On line 123 change port to:
 ```
 zookeeper.connect=localhost:32181
 ```
