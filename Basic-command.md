@@ -13,6 +13,7 @@ top             # Real-time system processes
 ```bash
 ls              # List directory contents
 ls -l           # Long listing
+ls -ld .?*      # List hidden directory contents
 cd <dir>        # Change directory
 pwd             # Show current directory
 mkdir <dir>     # Create a new directory
