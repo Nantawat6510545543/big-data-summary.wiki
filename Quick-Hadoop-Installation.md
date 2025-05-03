@@ -170,7 +170,7 @@ sudo ufw reload
 
 Use SSH tunnel if firewall blocks browser access:
 ```bash
-ssh -L 9870:10.3.134.8:9870 hadoop@10.3.134.8
+ssh -L 9870:10.3.132.222:9870 hadoop@10.3.132.222
 ```
 
 Then open:
