@@ -1,6 +1,6 @@
 # Apache Hive Installation and Setup
 
-## 📦 Install Hive
+## Install Hive
 
 Download and extract Hive:
 ```bash
@@ -10,7 +10,7 @@ tar xzf apache-hive-2.3.9-bin.tar.gz
 mv apache-hive-2.3.9-bin hive
 ```
 
-## ⚙️ Configure Environment
+## Configure Environment
 
 Edit `.bashrc`:
 ```bash
@@ -29,7 +29,7 @@ Apply changes:
 source ~/.bashrc
 ```
 
-## 📁 Prepare HDFS for Hive
+## Prepare HDFS for Hive
 
 ```bash
 hadoop fs -mkdir -p /user1/hive/warehouse
@@ -37,14 +37,14 @@ hadoop fs -chmod g+w /tmp
 hadoop fs -chmod g+w /user1/hive/warehouse
 ```
 
-## 🧪 Resolve Guava Conflict (Hive 2.3.9)
+## Resolve Guava Conflict (Hive 2.3.9)
 
 ```bash
 cp $HADOOP_HOME/share/hadoop/common/lib/guava-27.0-jre.jar $HIVE_HOME/lib/
 rm $HIVE_HOME/lib/guava-14.0.1.jar
 ```
 
-## 🚀 Start Hive CLI
+## Start Hive CLI
 
 ```bash
 hive
@@ -57,7 +57,7 @@ hive>
 
 ---
 
-## 🗄️ Set Up Metastore (MySQL)
+## Set Up Metastore (MySQL)
 
 Install MySQL and start the service:
 ```bash
@@ -91,7 +91,7 @@ source ~/.bashrc
 ```
 ---
 
-## 🛠️ Configure `hive-site.xml`
+## Configure `hive-site.xml`
 
 Create or edit:
 ```bash
@@ -182,7 +182,7 @@ hiveserver2 &
 
 # PyHive Setup and Hive Access via Python
 
-## 🧰 Install Required Packages
+## Install Required Packages
 
 ```bash
 sudo apt-get install libsasl2-dev
@@ -191,7 +191,7 @@ sudo pip install pyhive
 sudo pip install thrift_sasl
 ```
 
-## 🌐 Fix Locales (if you encounter errors)
+## Fix Locales (if you encounter errors)
 
 Edit `.bashrc`:
 ```bash
@@ -212,7 +212,7 @@ sudo dpkg-reconfigure locales
 
 ---
 
-## 🧪 Python Hive Query Example
+## Python Hive Query Example
 
 Create `testhive.py`:
 ```bash
