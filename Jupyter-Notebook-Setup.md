@@ -33,12 +33,14 @@ Launch:
 ---
 
 ## 3. Optional: Generate and Edit Config
+
+### If you installed JupyterLab using `pip3`
 ```bash
 ~/.local/bin/jupyter server --generate-config
 nano /home/hadoop/.jupyter/jupyter_server_config.py
 ```
 
-## 3. Optional: pipx
+### If you installed JupyterLab using `pipx`
 ```bash
 ~/.local/bin/jupyter-lab server --generate-config
 nano /home/hadoop/.jupyter/jupyter_lab_config.py
