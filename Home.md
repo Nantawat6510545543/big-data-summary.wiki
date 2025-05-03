@@ -8,6 +8,8 @@ Welcome to the big-data-summary wiki!
 
 [[Quick Hadoop Map Reduce]]
 
+[[Hbase]]
+
 [[Hive and Pyhive]]
 
 [[Spark, PySpark, and GraphFrame]]
