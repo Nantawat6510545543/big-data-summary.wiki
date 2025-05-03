@@ -39,7 +39,7 @@ Then adjust ZooKeeper config to match:
 ```bash
 nano config/zookeeper.properties
 ```
-Change:
+On line 18 change:
 ```
 clientPort=32181
 ```
