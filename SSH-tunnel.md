@@ -12,7 +12,7 @@ sudo ufw reload
 ### 2. Use SSH Tunnel (if firewall still blocks browser access)
 
 ```bash
-ssh -N -L <port>:<your-vm-ip>:<port> hadoop@<your-vm-ip> -vv
+ssh -N -L <port>:localhost:<port> hadoop@<your-vm-ip> -vv
 ```
 
 Then access from your browser:
