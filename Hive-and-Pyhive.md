@@ -130,7 +130,7 @@ Paste minimal config:
 
 ---
 
-## 🧱 Initialize or Fix Hive Metastore Schema (MySQL)
+## Initialize or Fix Hive Metastore Schema (MySQL)
 
 ### 1. Set or Reset MySQL Root Password
 
