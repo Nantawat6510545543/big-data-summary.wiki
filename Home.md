@@ -6,11 +6,11 @@
 
 [[Basic command]]
 
-[[Quick Hadoop Installation]]
+[[Hadoop Installation]]
 
-[[Quick Jupyter Notebook Setup]]
+[[Jupyter Notebook Setup]]
 
-[[Quick Hadoop Map Reduce]]
+[[Hadoop Map Reduce]]
 
 [[Hbase]]
 
