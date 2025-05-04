@@ -8,6 +8,8 @@
 
 [[Basic command]]
 
+[[SSH tunnel]]
+
 [[Hadoop Installation]]
 
 [[Jupyter Notebook Setup]]
