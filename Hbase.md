@@ -45,53 +45,9 @@ Paste:
 </configuration>
 ```
 
-## 4. Start HBase (Standalone)
+## 4. Start HBase
 
 ```bash
 cd /home/hadoop/hbase/bin
 ./start-hbase.sh
-```
-
----
-
-# HBase in Pseudo-Distributed Mode
-
-## 1. Prepare Directories
-
-```bash
-hdfs dfs -mkdir /hbase_data
-mkdir -p /home/hadoop/hbase/HFiles
-mkdir -p /home/hadoop/zookeeper
-```
-
-## 2. Configure `hbase-site.xml` (Pseudo-Distributed)
-
-```bash
-nano /home/hadoop/hbase/conf/hbase-site.xml
-```
-
-Paste:
-```xml
-<configuration>
-  <property>
-    <name>hbase.zookeeper.property.dataDir</name>
-    <value>/home/hadoop/zookeeper</value>
-  </property>
-  <property>
-    <name>hbase.cluster.distributed</name>
-    <value>true</value>
-  </property>
-  <property>
-    <name>hbase.rootdir</name>
-    <value>hdfs://localhost:9000/hbase_data</value>
-  </property>
-</configuration>
-```
-
-## 3. Start HDFS and HBase
-
-```bash
-start-all.sh         # Start Hadoop
-cd /home/hadoop/hbase/bin
-./start-hbase.sh     # Start HBase
 ```
