@@ -59,3 +59,81 @@ sudo systemctl enable kibana.service
 sudo systemctl start kibana.service
 sudo systemctl status kibana.service
 ```
+
+# Elasticsearch Installation (v7.12.0)
+
+## 1. Download and Extract
+
+```bash
+wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.12.0-linux-x86_64.tar.gz
+tar xvf elasticsearch-7.12.0-linux-x86_64.tar.gz
+mv elasticsearch-7.12.0 elasticsearch
+```
+
+## 2. Start Elasticsearch
+
+Foreground:
+```bash
+cd elasticsearch
+bin/elasticsearch
+```
+
+As daemon:
+```bash
+bin/elasticsearch -d -p pid
+```
+
+## 3. Run as a Systemd Service
+
+Create service file:
+```bash
+sudo nano /usr/lib/systemd/system/elastic.service
+```
+
+Paste:
+```ini
+[Unit]
+Description=Elastic
+
+[Service]
+RuntimeDirectory=/home/hadoop/elasticsearch
+Environment=ES_HOME=/home/hadoop/elasticsearch
+Environment=ES_PATH_CONF=/home/hadoop/elasticsearch/config
+Environment=ES_HEAP_SIZE=512M
+Environment=ES_JAVA_OPTS=-Xmx2g -Xms2g
+Type=simple
+User=hadoop
+Group=hadoop
+ExecStart=/home/hadoop/elasticsearch/bin/elasticsearch
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable and start:
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable elastic.service
+sudo systemctl start elastic.service
+sudo systemctl status elastic.service
+```
+
+## 4. Test Connection
+
+```bash
+curl -X GET "http://localhost:9200/?pretty"
+```
+
+## 5. (Optional) JVM Heap Size
+
+Edit:
+```bash
+nano elasticsearch/config/jvm.options
+```
+
+Adjust:
+```
+-Xmx2g
+-Xms2g
+```
