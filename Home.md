@@ -6,7 +6,7 @@
 
 ## Basic set up
 
-[[Basic command]]
+[[Basic command and SSH into Remote Server]]
 
 [[SSH tunnel]]
 
