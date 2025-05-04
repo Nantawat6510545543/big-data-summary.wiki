@@ -9,14 +9,6 @@ mv elasticsearch-7.12.0 elasticsearch
 ```
 
 ## 2. Start Elasticsearch
-
-Foreground:
-```bash
-cd elasticsearch
-bin/elasticsearch
-```
-
-As daemon:
 ```bash
 bin/elasticsearch -d -p pid
 ```
