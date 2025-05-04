@@ -16,9 +16,16 @@ Edit the config:
 nano config/kibana.yml
 ```
 
-Uncomment and set the Elasticsearch host:
+Uncomment and update the following lines:
+
+- Line 32:
 ```yaml
 elasticsearch.hosts: ["http://localhost:9200"]
+```
+
+- Line 50:
+```yaml
+server.ssl.enabled: false
 ```
 
 ## 3. Run Kibana (Foreground)
