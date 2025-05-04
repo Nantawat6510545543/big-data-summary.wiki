@@ -66,19 +66,6 @@ sudo systemctl status elastic.service
 curl -X GET "http://localhost:9200/?pretty"
 ```
 
-## 5. (Optional) JVM Heap Size
-
-Edit:
-```bash
-nano elasticsearch/config/jvm.options
-```
-
-Adjust:
-```
--Xmx2g
--Xms2g
-```
-
 # Kibana Installation (v7.12.0)
 
 ## 1. Download and Extract Kibana
