@@ -75,26 +75,6 @@ sudo journalctl -u elastic.service -b
 
 ---
 
-## 6. Accessing Kibana (after Elasticsearch is running)
-
-Allow port through firewall:
-```bash
-sudo ufw allow 5601/tcp
-```
-
-Tunnel port 5601 from your machine to the VM:
-```bash
-ssh -N -L 5601:localhost:5601 hadoop@10.3.133.xx -vv
-```
-
-Then open in your browser:
-```
-http://localhost:5601
-```
-
-You'll see the Kibana dashboard if everything is configured correctly.
-
-
 # Kibana Installation (v7.12.0)
 
 ## 1. Download and Extract Kibana
@@ -157,3 +137,22 @@ sudo systemctl enable kibana.service
 sudo systemctl start kibana.service
 sudo systemctl status kibana.service
 ```
+
+## 4. Accessing Kibana (after Elasticsearch is running)
+
+Allow port through firewall:
+```bash
+sudo ufw allow 5601/tcp
+```
+
+Tunnel port 5601 from your machine to the VM:
+```bash
+ssh -N -L 5601:localhost:5601 hadoop@10.3.133.xx -vv
+```
+
+Then open in your browser:
+```
+http://localhost:5601
+```
+
+You'll see the Kibana dashboard if everything is configured correctly.
