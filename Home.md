@@ -1,6 +1,6 @@
 ## Teacher's GitHub Wiki
 
-[Visit the full wiki on GitHub →](https://github.com/cchantra/bigdata.github.io/wiki)
+[Full wiki on GitHub](https://github.com/cchantra/bigdata.github.io/wiki)
 
 ### Installation Guides (Only)
 
