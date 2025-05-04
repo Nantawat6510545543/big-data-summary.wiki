@@ -111,12 +111,7 @@ sudo ufw allow 8887/tcp
 
 ## 6. Access JupyterLab
 
-- Direct: `http://10.3.133.xx:8887`
-- Or with SSH tunnel:
-```bash
-ssh -L 8887:10.3.133.xx:8887 hadoop@10.3.133.xx
-```
 Then visit:
 ```
-http://localhost:8887
+http://<your-vm-ip>:8887
 ```
