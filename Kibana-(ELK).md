@@ -137,5 +137,5 @@ sudo systemctl status kibana.service
 
 Then open:
 ```
-http://<yourip>:5601
+http://<your-vm-ip>:5601
 ```
