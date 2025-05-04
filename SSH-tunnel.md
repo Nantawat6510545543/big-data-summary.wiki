@@ -30,7 +30,7 @@ sudo ufw allow 5601/tcp
 sudo ufw reload
 ```
 
-SSH tunnel from your local machine:
+SSH tunnel from your local machine (your pc):
 ```bash
 ssh -N -L 5601:localhost:5601 hadoop@10.3.132.222 -vv
 ```
