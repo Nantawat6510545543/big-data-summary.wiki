@@ -1,10 +1,10 @@
-## Teacher's GitHub Wiki
+# Teacher's GitHub Wiki
 
 [Full wiki on GitHub](https://github.com/cchantra/bigdata.github.io/wiki)
 
-### Installation Guides (Only)
+# Installation Guides (Only)
 
-#### Basic set up
+## Basic set up
 
 [[Basic command]]
 
@@ -12,7 +12,7 @@
 
 [[Jupyter Notebook Setup]]
 
-#### Advanced Topics
+## Advanced Topics
 
 [[Hadoop Map Reduce]]
 
