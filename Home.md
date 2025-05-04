@@ -4,11 +4,15 @@
 
 ### Installation Guides (Only)
 
+#### Basic set up
+
 [[Basic command]]
 
 [[Hadoop Installation]]
 
 [[Jupyter Notebook Setup]]
+
+#### Advanced Topics
 
 [[Hadoop Map Reduce]]
 
