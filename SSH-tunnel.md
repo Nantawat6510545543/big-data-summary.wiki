@@ -32,7 +32,7 @@ sudo ufw reload
 
 SSH tunnel from your local machine:
 ```bash
-ssh -N -L 5601:10.3.132.222:5601 hadoop@10.3.132.222 -vv
+ssh -N -L 5601:localhost:5601 hadoop@10.3.132.222 -vv
 ```
 
 Then open:
