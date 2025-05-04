@@ -1,5 +1,11 @@
 # 🐧 Basic Linux Commands Cheat Sheet
 
+## SSH into Remote Server
+```bash
+ssh bigdata2024@10.3.132.222
+ssh hadoop@10.3.132.222
+```
+
 ## 🔍 System Info
 ```bash
 uname -a        # Show kernel and system info
