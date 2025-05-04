@@ -9,9 +9,20 @@ mv elasticsearch-7.12.0 elasticsearch
 ```
 
 ## 2. Start Elasticsearch
+
+Go to the Elasticsearch directory:
 ```bash
 cd elasticsearch
+```
+
+Recommended: run as a daemon:
+```bash
 bin/elasticsearch -d -p pid
+```
+
+If it fails, try running in foreground to view logs:
+```bash
+bin/elasticsearch
 ```
 
 ## 3. Run as a Systemd Service
