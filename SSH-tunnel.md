@@ -37,5 +37,5 @@ ssh -N -L 5601:10.3.132.222:5601 hadoop@10.3.132.222 -vv
 
 Then open:
 ```
-http://localhost:9870
+http://localhost:5601
 ```
