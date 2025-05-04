@@ -202,3 +202,69 @@ bin/logstash -f first-pipeline.conf --config.test_and_exit
 bin/logstash -f first-pipeline.conf --config.reload.automatic
 ```
 
+# Filebeat Installation (v7.12.0)
+
+## 1. Download and Extract Filebeat
+
+```bash
+wget https://artifacts.elastic.co/downloads/beats/filebeat/filebeat-7.12.0-linux-x86_64.tar.gz
+tar xvf filebeat-7.12.0-linux-x86_64.tar.gz
+mv filebeat-7.12.0-linux-x86_64 filebeat
+cd filebeat
+```
+
+## 2. Configure Filebeat
+
+Edit config:
+```bash
+nano filebeat.yml
+```
+
+Set these minimal values:
+
+```yaml
+output.elasticsearch:
+  hosts: ["localhost:9200"]
+
+setup.kibana:
+  host: "localhost:5601"
+```
+
+Uncomment and adjust the input path if needed:
+```yaml
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+    - /home/hadoop/logs/*.log
+```
+
+## 3. Run Filebeat
+
+To run in the foreground:
+```bash
+./filebeat -e
+```
+
+To test configuration:
+```bash
+./filebeat test config
+```
+
+To run as a service (manual approach):
+```bash
+nohup ./filebeat > filebeat.log 2>&1 &
+```
+
+## 4. Optional: Load Dashboards (Requires Kibana)
+
+```bash
+./filebeat setup --dashboards
+```
+
+```bash
+./filebeat setup --index-management
+./filebeat setup --templates
+```
+
+
