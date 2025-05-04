@@ -125,15 +125,9 @@ elasticsearch.hosts: ["http://localhost:9200"]
 server.ssl.enabled: false
 ```
 
-## 3. Run Kibana (Foreground)
-
-```bash
-bin/kibana
-```
-
 ---
 
-## 4. Run Kibana as a Service
+## 3. Run Kibana as a Service
 
 Create the systemd service:
 ```bash
