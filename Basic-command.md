@@ -5,6 +5,9 @@
 ssh bigdata2024@10.3.132.222
 ssh hadoop@10.3.132.222
 ```
+```bash
+bigdata1234
+```
 
 ## 🔍 System Info
 ```bash
