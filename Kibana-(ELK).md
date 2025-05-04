@@ -134,3 +134,8 @@ sudo systemctl enable kibana.service
 sudo systemctl start kibana.service
 sudo systemctl status kibana.service
 ```
+
+Then open:
+```
+http://localhost:5601
+```
