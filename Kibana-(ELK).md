@@ -10,6 +10,7 @@ mv elasticsearch-7.12.0 elasticsearch
 
 ## 2. Start Elasticsearch
 ```bash
+cd elasticsearch
 bin/elasticsearch -d -p pid
 ```
 
