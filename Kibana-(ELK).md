@@ -156,3 +156,49 @@ http://localhost:5601
 ```
 
 You'll see the Kibana dashboard if everything is configured correctly.
+
+# Logstash Installation (v7.12.0)
+
+## 1. Download and Extract
+
+```bash
+wget https://artifacts.elastic.co/downloads/logstash/logstash-7.12.0-linux-x86_64.tar.gz
+tar xvf logstash-7.12.0-linux-x86_64.tar.gz
+mv logstash-7.12.0 logstash
+cd logstash
+```
+
+## 2. Basic Test Pipeline
+
+Test Logstash with a basic stdin → stdout pipeline:
+```bash
+bin/logstash -e 'input { stdin { } } output { stdout {} }'
+```
+
+Type a message (e.g. `hello world`) and you should get a structured JSON response.
+
+Exit with `Ctrl + D`.
+
+## 3. Optional: Run a Config File
+
+Create a file `first-pipeline.conf`:
+```bash
+nano first-pipeline.conf
+```
+
+Example:
+```conf
+input {
+  stdin { }
+}
+output {
+  stdout { codec => rubydebug }
+}
+```
+
+Run it:
+```bash
+bin/logstash -f first-pipeline.conf --config.test_and_exit
+bin/logstash -f first-pipeline.conf --config.reload.automatic
+```
+
