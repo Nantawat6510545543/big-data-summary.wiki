@@ -75,7 +75,7 @@ export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 nano $HADOOP_HOME/etc/hadoop/core-site.xml
 ```
 
-Paste on <configuration>:
+Paste on configuration:
 ```xml
     <name>fs.default.name</name>
     <value>hdfs://localhost:9000</value>
@@ -86,7 +86,7 @@ Paste on <configuration>:
 nano $HADOOP_HOME/etc/hadoop/hdfs-site.xml
 ```
 
-Paste on <configuration>:
+Paste on configuration:
 ```xml
   <property>
     <name>dfs.replication</name>
@@ -107,7 +107,7 @@ Paste on <configuration>:
 nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
 ```
 
-Paste on <configuration>:
+Paste on configuration:
 ```xml
   <property>
     <name>mapreduce.framework.name</name>
@@ -120,7 +120,7 @@ Paste on <configuration>:
 nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
 ```
 
-Paste on "<configuration>":
+Paste on configuration:
 ```xml
   <property>
     <name>yarn.nodemanager.aux-services</name>
