@@ -120,7 +120,7 @@ Paste on <configuration>:
 nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
 ```
 
-Paste on <configuration>:
+Paste on "<configuration>":
 ```xml
   <property>
     <name>yarn.nodemanager.aux-services</name>
