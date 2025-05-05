@@ -1,4 +1,4 @@
-# Hadoop Setup (Pseudo-Distributed) on Ubuntu
+# Hadoop Setup (on vm)
 
 ## 1. Install Java
 ```bash
@@ -14,9 +14,9 @@ sudo passwd hadoop
 ```
 
 ## 3. SSH Key Setup (as hadoop user)
-Login as the `hadoop` user (replace with your actual IP if different):
+Login as the `hadoop` user:
 ```bash
-ssh hadoop@10.3.132.222
+ssh hadoop@<your-vm-ip>
 ```
 
 Generate and configure key-based SSH:
