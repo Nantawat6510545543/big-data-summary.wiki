@@ -29,7 +29,6 @@
 [[Kibana (ELK)]]
 
 ## Other
-
-https://github.com/[Nantawat6510545543/big-data-summary](https://github.com/Nantawat6510545543/big-data-summary)
+[code](https://github.com/Nantawat6510545543/big-data-summary)
 
 [nvidia-slide](https://github.com/Nantawat6510545543/big-data-summary/tree/main/nvidia-slide)
