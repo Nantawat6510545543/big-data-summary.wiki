@@ -75,14 +75,10 @@ export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 nano $HADOOP_HOME/etc/hadoop/core-site.xml
 ```
 
-Paste:
+Paste on <configuration>:
 ```xml
-<configuration>
-  <property>
     <name>fs.default.name</name>
     <value>hdfs://localhost:9000</value>
-  </property>
-</configuration>
 ```
 
 ### hdfs-site.xml
@@ -90,9 +86,8 @@ Paste:
 nano $HADOOP_HOME/etc/hadoop/hdfs-site.xml
 ```
 
-Paste:
+Paste on <configuration>:
 ```xml
-<configuration>
   <property>
     <name>dfs.replication</name>
     <value>1</value>
@@ -105,7 +100,6 @@ Paste:
     <name>dfs.data.dir</name>
     <value>file:///home/hadoop/hadoopdata/hdfs/datanode</value>
   </property>
-</configuration>
 ```
 
 ### mapred-site.xml
@@ -113,14 +107,12 @@ Paste:
 nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
 ```
 
-Paste:
+Paste on <configuration>:
 ```xml
-<configuration>
   <property>
     <name>mapreduce.framework.name</name>
     <value>yarn</value>
   </property>
-</configuration>
 ```
 
 ### yarn-site.xml
@@ -128,14 +120,12 @@ Paste:
 nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
 ```
 
-Paste:
+Paste on <configuration>:
 ```xml
-<configuration>
   <property>
     <name>yarn.nodemanager.aux-services</name>
     <value>mapreduce_shuffle</value>
   </property>
-</configuration>
 ```
 
 ## 8. Format NameNode
