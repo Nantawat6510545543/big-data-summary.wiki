@@ -95,10 +95,10 @@ Or with package option:
 pyspark --packages graphframes:graphframes:0.8.2-spark3.1-s_2.12
 ```
 
-# (Optional) Use GraphFrames in Jupyter
+# Use GraphFrames in Jupyter
 
 ```bash
-PYSPARK_DRIVER_PYTHON=jupyter PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser" \
+PYSPARK_DRIVER_PYTHON=jupyter-lab PYSPARK_DRIVER_PYTHON_OPTS="notebook --no-browser" \ 
 pyspark --py-files graphframes-0.8.2-spark3.1-s_2.12.jar \
 --jars graphframes-0.8.2-spark3.1-s_2.12.jar
 ```
