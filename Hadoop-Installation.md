@@ -77,8 +77,10 @@ nano $HADOOP_HOME/etc/hadoop/core-site.xml
 
 Paste on configuration:
 ```xml
+  <property>
     <name>fs.default.name</name>
     <value>hdfs://localhost:9000</value>
+  <property>
 ```
 
 ### hdfs-site.xml
