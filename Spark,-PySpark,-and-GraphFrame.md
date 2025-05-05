@@ -36,7 +36,7 @@ wget https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.31/mysql-con
 mv mysql.jar /home/hadoop/spark/jars/
 ```
 
-2. (Optional) Add to `.bashrc`:
+2. Add to `.bashrc`:
 ```bash
 nano ~/.bashrc
 ```
