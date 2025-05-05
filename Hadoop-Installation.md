@@ -26,12 +26,6 @@ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
 chmod 0600 ~/.ssh/authorized_keys
 ```
 
-Test the connection to your VM (replace with your actual IP if different):
-```bash
-ssh hadoop@<your-vm-ip>
-exit
-```
-
 ## 4. Download and Extract Hadoop
 ```bash
 wget https://archive.apache.org/dist/hadoop/common/hadoop-3.2.1/hadoop-3.2.1.tar.gz
