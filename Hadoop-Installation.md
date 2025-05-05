@@ -80,7 +80,7 @@ Paste on configuration:
   <property>
     <name>fs.default.name</name>
     <value>hdfs://localhost:9000</value>
-  <property>
+  </property>
 ```
 
 ### hdfs-site.xml
