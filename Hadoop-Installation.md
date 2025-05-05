@@ -28,7 +28,7 @@ chmod 0600 ~/.ssh/authorized_keys
 
 Test the connection to your VM (replace with your actual IP if different):
 ```bash
-ssh hadoop@10.3.132.222
+ssh hadoop@<your-vm-ip>
 exit
 ```
 
