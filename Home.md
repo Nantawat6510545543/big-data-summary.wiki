@@ -1,6 +1,7 @@
 # Teacher's GitHub Wiki
 
 [Full GitHub Wiki](https://github.com/cchantra/bigdata.github.io/wiki)
+
 [Bigdata Platform](https://sites.google.com/view/bigdataplatform/home)
 
 # Installation Guides (Only)
